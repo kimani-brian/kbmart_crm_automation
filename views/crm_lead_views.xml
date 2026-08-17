@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_inherit_automation" model="ir.ui.view">
+        <field name="name">crm.lead.form.inherit.automation</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <!-- Add Quick Sample Delivery Button in Form Header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_quick_schedule_sample" 
+                        string="Schedule Sample Delivery" 
+                        type="object" 
+                        class="btn-secondary"/>
+            </xpath>
+
+            <!-- Add Deal Aging / Last Activity Fields -->
+            <xpath expr="//field[@name='date_deadline']" position="after">
+                <field name="last_interaction_date"/>
+                <field name="days_idle" decoration-danger="days_idle &gt; 5" decoration-warning="days_idle &gt; 2"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
